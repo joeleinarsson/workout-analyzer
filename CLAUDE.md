@@ -24,3 +24,7 @@ Joel runs these himself; Claude makes the change and names the relevant command.
 ## Rules
 - `samples/` holds Joel's personal training data: gitignored, never committed, never copied into fixtures.
 - Keep `docs/FEATURES.md` up to date: move items to Done when shipped, add new ideas when they come up.
+
+## Decisions
+- React Router 7 (not 8) and TypeScript 6 (not 7): typescript-eslint doesn't support TS 7 yet. Upgrade when it does.
+- Joel's Strong and Hevy exports overlap on ~980 training days (2019–2026), so importing both currently duplicates most sessions.
