@@ -1,0 +1,8 @@
+Date,Timezone,Workout,Workout Duration (s),Group,Exercise,Set,Weight (kg),Reps,RPE,Distance (m),Duration (s),Rest Timer (s),Workout Notes,Exercise Notes
+2026-06-02 18:00:00,Europe/Stockholm (+02:00) [device],Push,3600,,Bench Press (Barbell),W,40,10,,,,,Felt strong,
+2026-06-02 18:00:00,Europe/Stockholm (+02:00) [device],Push,3600,,Bench Press (Barbell),1,80,5,8,,,120,Felt strong,Pause reps
+2026-06-02 18:00:00,Europe/Stockholm (+02:00) [device],Push,3600,,Bench Press (Barbell),2,80,5,,,,120,Felt strong,Pause reps
+2026-06-02 18:00:00,Europe/Stockholm (+02:00) [device],Push,3600,,Bench Press (Barbell),1,60,10,,,,120,Felt strong,Back-off
+2026-06-02 18:00:00,Europe/Stockholm (+02:00) [device],Push,3600,A,Lateral Raise (Dumbbell),1,10,15,,,,,Felt strong,
+2026-06-02 18:00:00,Europe/Stockholm (+02:00) [device],Push,3600,A,Triceps Pushdown (Cable),1,30,12,,,,,Felt strong,
+2026-01-10 09:15:30,Europe/Stockholm (+01:00),Legs,2700,,Squat (Barbell),1,"102,5",5,,,,,,

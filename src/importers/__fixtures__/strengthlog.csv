@@ -1,0 +1,6 @@
+workout,start,end,exercise,specialset,weight,bodyweight,assistingWeight,extraWeight,reps,time,warmup,max,fail,checked,setComment,workoutComment,form,sleep,calories,stress
+Pull,1780473600000,1780477200000,Hammarcurl,,"12,5",,,,10,,false,false,false,1780473700000,,Bra pass,7,,,
+Pull,1780473600000,1780477200000,Hammarcurl,,"12,5",,,,8,,false,false,true,1780473800000,Sista tunga,Bra pass,7,,,
+Pull,1780473600000,1780477200000,Assisterade chins,,,80,20,,8,,false,false,false,1780473900000,,Bra pass,7,,,
+Pull,1780473600000,1780477200000,Ryggresning,,,80,,10,12,,true,false,false,1780474000000,,Bra pass,7,,,
+Pull,1780473600000,1780477200000,Planka,,,80,,0,,00:01:15,false,false,false,1780474100000,,Bra pass,7,,,

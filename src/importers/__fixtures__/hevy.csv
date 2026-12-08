@@ -1,0 +1,6 @@
+"title","start_time","end_time","description","exercise_title","superset_id","exercise_notes","set_index","set_type","weight_kg","reps","distance_km","duration_seconds","rpe"
+"Upper","3 Jun 2026, 17:30","3 Jun 2026, 18:15","Good session","Bench Press (Barbell)",,"Slow eccentric",0,"warmup",40,10,,,
+"Upper","3 Jun 2026, 17:30","3 Jun 2026, 18:15","Good session","Bench Press (Barbell)",,"Slow eccentric",1,"normal",82.5,5,,,8.5
+"Upper","3 Jun 2026, 17:30","3 Jun 2026, 18:15","Good session","Bench Press (Barbell)",,"Slow eccentric",2,"dropset",60,12,,,
+"Upper","3 Jun 2026, 17:30","3 Jun 2026, 18:15","Good session","Treadmill",,"",0,"normal",,,2.5,900,
+"Legs","1 Jun 2026, 07:05","1 Jun 2026, 08:00","","Squat (Barbell)",,"",0,"normal",100,5,,,
