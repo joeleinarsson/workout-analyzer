@@ -11,7 +11,7 @@
 ## Next
 - [ ] Reset data: delete all imported workouts (with a confirmation step)
 - [ ] Duplicate / overlapping workouts on import: detect workouts from different apps that cover the same session, and let the user merge, keep one, or keep both
-- [ ] Exercise view: current best for 1RM–12RM (actual and estimated)
+- [ ] Exercise view: current best for 1RM–12RM (actual sets only)
 - [ ] Rep-range history: pick a rep count in the exercise view and see when each new max weight was reached
 
 ## Ideas
@@ -20,7 +20,7 @@
 - [ ] Import StrengthLog's per-workout `form` rating and per-set `max` flag (currently ignored)
 - [ ] Support the older Strong export format (`Workout Name`, `Exercise Name`, `Set Order`, …)
 - [ ] Backup / restore the whole database as JSON
-- [ ] Charts: volume, estimated 1RM and frequency over time
+- [ ] Charts: volume and frequency over time
 - [ ] kg / lb display toggle
 - [ ] Filter and search the session list (by date range, exercise, source app)
 - [ ] Delete individual workouts / undo an import batch
