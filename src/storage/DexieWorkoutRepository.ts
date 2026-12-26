@@ -1,4 +1,4 @@
-import Dexie, { type EntityTable } from 'dexie';
+import Dexie, { liveQuery, type EntityTable } from 'dexie';
 import type { Workout } from '../domain/types';
 import type { WorkoutRepository } from './WorkoutRepository';
 
@@ -39,5 +39,19 @@ export class DexieWorkoutRepository implements WorkoutRepository {
 
   async clear() {
     await this.db.workouts.clear();
+  }
+
+  watchNewestFirst(onChange: (workouts: Workout[]) => void, onError: (error: unknown) => void) {
+    const subscription = liveQuery(() => this.listNewestFirst()).subscribe(onChange, onError);
+    return () => subscription.unsubscribe();
+  }
+
+  watch(
+    id: string,
+    onChange: (workout: Workout | undefined) => void,
+    onError: (error: unknown) => void,
+  ) {
+    const subscription = liveQuery(() => this.get(id)).subscribe(onChange, onError);
+    return () => subscription.unsubscribe();
   }
 }

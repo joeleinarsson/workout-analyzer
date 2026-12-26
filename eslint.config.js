@@ -22,4 +22,19 @@ export default tseslint.config(
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/storage/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: ['dexie', 'dexie-react-hooks'].map((name) => ({
+            name,
+            message: 'Go through WorkoutRepository or the hooks in src/storage instead.',
+          })),
+        },
+      ],
+    },
+  },
 );

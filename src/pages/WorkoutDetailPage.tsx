@@ -1,15 +1,15 @@
-import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useNavigate, useParams } from 'react-router';
 import { SetTable } from '../components/SetTable';
 import { volumeKg } from '../domain/units';
 import { formatDateTime, formatDuration, formatWeight, sourceLabels } from '../format';
 import { useRepository } from '../storage/RepositoryContext';
+import { useWorkout } from '../storage/useWorkouts';
 
 export function WorkoutDetailPage() {
-  const { id } = useParams();
+  const { id = '' } = useParams();
   const repository = useRepository();
   const navigate = useNavigate();
-  const workout = useLiveQuery(async () => (id ? ((await repository.get(id)) ?? null) : null), [repository, id]);
+  const workout = useWorkout(id);
 
   if (workout === undefined) return <p>Loading…</p>;
   if (workout === null) {

@@ -1,13 +1,11 @@
-import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useNavigate } from 'react-router';
 import { volumeKg } from '../domain/units';
 import { formatDateTime, formatDuration, formatWeight, sourceLabels } from '../format';
-import { useRepository } from '../storage/RepositoryContext';
+import { useWorkouts } from '../storage/useWorkouts';
 
 export function WorkoutListPage() {
-  const repository = useRepository();
   const navigate = useNavigate();
-  const workouts = useLiveQuery(() => repository.listNewestFirst(), [repository]);
+  const workouts = useWorkouts();
 
   if (workouts === undefined) return <p>Loading…</p>;
 
