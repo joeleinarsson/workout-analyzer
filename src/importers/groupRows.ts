@@ -11,51 +11,86 @@ export function groupRows(
   sourceFileName: string,
   importedAt: Date,
 ): Workout[] {
-  const workouts = new Map<string, Workout>();
-  const lastSetNumber = new Map<ExerciseEntry, number>();
-
+  const rowsByWorkout = new Map<string, FlatSetRow[]>();
   for (const row of rows) {
     const id = workoutId(source, row.startedAt, row.workoutName);
-    let workout = workouts.get(id);
-    if (!workout) {
-      workout = {
+    const workoutRows = rowsByWorkout.get(id);
+    if (workoutRows) workoutRows.push(row);
+    else rowsByWorkout.set(id, [row]);
+  }
+
+  return [...rowsByWorkout]
+    .map(([id, workoutRows]): Workout => {
+      const first = workoutRows[0]!;
+      return {
         id,
         source,
         sourceFileName,
         importedAt,
-        startedAt: row.startedAt,
-        endedAt: row.endedAt,
-        durationSec: row.durationSec,
-        name: row.workoutName,
-        notes: row.workoutNotes || undefined,
-        exercises: [],
+        startedAt: first.startedAt,
+        endedAt: first.endedAt,
+        durationSec: first.durationSec,
+        name: first.workoutName,
+        notes: workoutRows.find((r) => r.workoutNotes)?.workoutNotes,
+        exercises: splitIntoExercises(workoutRows),
       };
-      workouts.set(id, workout);
-    }
+    })
+    .sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime());
+}
 
-    let exercise: ExerciseEntry | undefined = workout.exercises.at(-1);
-    const previousSetNumber = exercise && lastSetNumber.get(exercise);
-    const setNumberRestarted =
-      row.sourceSetNumber !== undefined &&
-      previousSetNumber !== undefined &&
-      row.sourceSetNumber <= previousSetNumber;
-    if (!exercise || exercise.name !== row.exerciseName || setNumberRestarted) {
-      exercise = {
+/**
+ * Splits one workout's rows into exercise blocks. A new block starts when the exercise name
+ * changes, or when the set numbers restart because the same exercise was added twice in a row.
+ *
+ * Sources without set numbers (StrengthLog) give no sign of a restart, so consecutive blocks of
+ * the same exercise are merged into one.
+ */
+function splitIntoExercises(rows: FlatSetRow[]): ExerciseEntry[] {
+  const exercises: ExerciseEntry[] = [];
+  let current: ExerciseEntry | undefined;
+  let lastSetNumber: number | undefined;
+
+  rows.forEach((row, i) => {
+    if (current?.name !== row.exerciseName || setNumbersRestart(rows, i, lastSetNumber)) {
+      current = {
         name: row.exerciseName,
-        notes: row.exerciseNotes || undefined,
+        notes: undefined,
         supersetId: row.supersetId || undefined,
         sets: [],
       };
-      workout.exercises.push(exercise);
+      exercises.push(current);
+      lastSetNumber = undefined;
     }
 
-    workout.notes ||= row.workoutNotes || undefined;
-    exercise.notes ||= row.exerciseNotes || undefined;
-    exercise.sets.push({ ...row.set, index: exercise.sets.length });
-    if (row.sourceSetNumber !== undefined) lastSetNumber.set(exercise, row.sourceSetNumber);
-  }
+    current.notes ||= row.exerciseNotes || undefined;
+    current.sets.push({ ...row.set, index: current.sets.length });
+    lastSetNumber = row.sourceSetNumber ?? lastSetNumber;
+  });
 
-  return [...workouts.values()].sort((a, b) => b.startedAt.getTime() - a.startedAt.getTime());
+  return exercises;
+}
+
+/**
+ * Whether the set numbers start over at row `i`. Strong labels warmups "W" instead of numbering
+ * them, so an unnumbered warmup is judged by the next numbered set of the same exercise. Other
+ * unnumbered sets (drop, failure) always belong to the block they follow.
+ */
+function setNumbersRestart(
+  rows: FlatSetRow[],
+  i: number,
+  lastSetNumber: number | undefined,
+): boolean {
+  if (lastSetNumber === undefined) return false;
+
+  const row = rows[i]!;
+  if (row.sourceSetNumber !== undefined) return row.sourceSetNumber <= lastSetNumber;
+  if (row.set.type !== 'warmup') return false;
+
+  for (const next of rows.slice(i + 1)) {
+    if (next.exerciseName !== row.exerciseName) return false;
+    if (next.sourceSetNumber !== undefined) return next.sourceSetNumber <= lastSetNumber;
+  }
+  return false;
 }
 
 function cyrb53(str: string, seed = 0): number {
