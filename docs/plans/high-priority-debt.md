@@ -2,6 +2,8 @@
 
 Steps 2–5 change stored data, so ship them together and re-import only once. Each step is its own commit on `main`, made only after Joel has checked it.
 
+**Status (2026-12-27):** paused after step 2b. Step 3 is next.
+
 ## 1. Close the storage leak (done)
 - `src/storage/WorkoutRepository.ts`: add `watchNewestFirst` and `watch(id)`; each takes change and error callbacks and returns an unsubscribe function.
 - `src/storage/DexieWorkoutRepository.ts`: implement them with Dexie's `liveQuery`.
@@ -14,7 +16,7 @@ Steps 2–5 change stored data, so ship them together and re-import only once. E
 - `src/importers/groupRows.test.ts`: cover warmup-first second blocks, mid-exercise warmups, and drop/failure sets.
 - StrengthLog has no set numbers, so its repeated blocks still merge. Document this rather than guess.
 
-## 2b. Read files with mixed line endings (next, awaiting go-ahead)
+## 2b. Read files with mixed line endings (done)
 - Hevy's export mixes `CRLF` and `LF`, so 112 sets in the sample file are joined to the row before and lost.
 - `src/importers/importCsv.ts`: normalise line endings before parsing.
 - `src/importers/importCsv.test.ts` (new): cover a file with mixed line endings.
